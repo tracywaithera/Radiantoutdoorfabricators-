@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radiant Outdoor Fabricators | Precision Engineering 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        jungle: '#1e4d2b', 
+                        jungleLight: '#2a623a',
+                        jungleDark: '#0d2414',
+                        radiant: '#e65100',
+                        radiantLight: '#ff833a',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'ios': '1.5rem',
+                        'ios-lg': '2.5rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #fcfcfc;
+        }
+        
+        @keyframes slow-zoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.08); }
+        }
+        .animate-slow-zoom {
+            animation: slow-zoom 25s infinite alternate ease-in-out;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            animation: marquee 35s linear infinite;
+        }
+
+        .header-brand {
+            background: #1e4d2b; 
+            border-bottom: 3px solid #e65100;
+        }
+
+        .logo-hang {
+            mix-blend-mode: multiply;
+            filter: contrast(110%) brightness(1.1);
+            object-fit: contain;
+        }
+        
+        .logo-container {
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            width: 70px;
+            height: 70px;
+        }
+
+        @media (min-width: 768px) {
+            .logo-container {
+                width: 90px;
+                height: 90px;
+            }
+        }
+
+        .hero-title-readable {
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            line-height: 0.95;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        .section-spacing {
+            padding-top: 8rem;
+            padding-bottom: 8rem;
+        }
+
+        .footer-orange-gradient {
+            border-top: 4px solid #e65100;
+        }
+    </style>
+</head>
+<body class="text-jungleDark selection:bg-radiant selection:text-white overflow-x-hidden">
+
+    <!-- Navigation Header -->
+    <header class="fixed w-full z-50 transition-all duration-300">
+        <nav class="header-brand py-4 shadow-2xl">
+            <div class="container mx-auto px-6 flex justify-between items-center">
+                
+                <!-- Logo -->
+                <div class="flex items-center gap-4 cursor-pointer group" onclick="showView('home')">
+                    <div class="logo-container transition-transform group-hover:scale-110 shadow-lg">
+                        <img src="https://i.ibb.co/N6RzBnbg/Gemini-Generated-Image-icjm7gicjm7gicjm-1.png" alt="Radiant Official Logo" class="w-full h-full logo-hang">
+                    </div>
+                    <div class="hidden sm:block text-white">
+                        <span class="block text-lg font-black uppercase tracking-tighter leading-none">Radiant Outdoor</span>
+                        <span class="text-radiant font-bold text-[10px] uppercase tracking-widest leading-none mt-1">Precision Fabricators</span>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden lg:flex items-center gap-10 text-[12px] font-black uppercase tracking-[0.25em]">
+                    <a href="#projects" class="text-radiant hover:text-white transition-colors">Portfolio</a>
+                    <a href="#services" class="text-radiant hover:text-white transition-colors">Specialties</a>
+                    <a href="#stats" class="text-radiant hover:text-white transition-colors">Impact</a>
+                    <button onclick="showView('configurator')" class="bg-radiant hover:bg-radiantLight px-7 py-3 text-white rounded-md transition-all font-black text-[11px] tracking-widest shadow-lg uppercase">GET A QUOTE</button>
+                </div>
+
+                <button class="lg:hidden text-white" onclick="toggleMobileMenu()">
+                    <i data-lucide="menu" class="w-8 h-8"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden absolute top-full left-0 w-full bg-jungle p-10 flex flex-col gap-8 shadow-2xl text-center border-t border-white/10">
+            <a href="#" onclick="showView('home')" class="text-white text-xl font-black">HOME</a>
+            <a href="#services" onclick="toggleMobileMenu()" class="text-radiant text-xl font-black">SERVICES</a>
+            <a href="#projects" onclick="toggleMobileMenu()" class="text-radiant text-xl font-black">PORTFOLIO</a>
+            <button onclick="showView('configurator')" class="bg-radiant text-white py-4 rounded-xl font-black uppercase tracking-widest text-sm">REQUEST QUOTE</button>
+        </div>
+    </header>
+
+    <!-- Main View -->
+    <div id="home-view">
+        <!-- Hero Section -->
+        <section class="relative h-screen min-h-[850px] flex items-center overflow-hidden">
+            <div class="absolute inset-0 z-0 animate-slow-zoom">
+                <img src="https://i.ibb.co/BHscbNKf/Gemini-Generated-Image-erx3g8erx3g8erx3.jpg" alt="Radiant Outdoor Engineering" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black/40"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-jungleDark via-transparent to-black/20"></div>
+            </div>
+
+            <div class="relative z-10 container mx-auto px-6">
+                <div class="max-w-4xl opacity-0 translate-y-10 transition-all duration-1000 text-white" id="hero-card">
+                    <div class="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-jungle/40 border border-jungle/20 mb-8 backdrop-blur-md">
+                        <span class="w-2 h-2 rounded-full bg-radiant animate-pulse"></span>
+                        <span class="text-[11px] font-black uppercase tracking-[0.4em] text-radiantLight">Fabrication Leaders 2026</span>
+                    </div>
+
+                    <h1 class="hero-title-readable text-5xl md:text-7xl lg:text-8xl mb-8">
+                        Engineered <br/> <span class="text-radiant">Strength.</span> <br/>
+                        Built For Life.
+                    </h1>
+
+                    <p class="text-lg md:text-2xl text-gray-100 mb-12 leading-relaxed font-medium max-w-2xl opacity-90">
+                        Radiant Outdoor Fabricators: Kenya's premier firm for metallic architecture, luxury pergolas, and industrial stadium shades.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-6">
+                        <button onclick="showView('configurator')" class="bg-radiant hover:bg-radiantLight px-12 py-5 font-black rounded-xl transition-all shadow-xl flex items-center justify-center gap-3 uppercase tracking-widest text-sm">
+                            Get Pricing Now <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                        <button onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})" class="bg-white/10 backdrop-blur-xl border border-white/20 hover:bg-white/20 px-12 py-5 font-black rounded-xl transition-all uppercase tracking-widest text-sm text-radiant">
+                            Our Portfolio
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PORTFOLIO HIGHLIGHTS -->
+        <section id="projects" class="py-32 bg-jungle overflow-hidden relative">
+            <div class="container mx-auto px-6 mb-16 relative z-10">
+                <h3 class="text-4xl md:text-6xl font-black text-white tracking-tighter leading-none text-shadow-sm">Portfolio <br/> <span class="text-radiant">Highlights</span></h3>
+            </div>
+            
+            <div class="flex overflow-hidden relative z-10">
+                <div class="flex gap-8 animate-marquee whitespace-nowrap">
+                    <div class="flex gap-8">
+                        <div class="w-[600px] h-[450px] rounded-ios overflow-hidden relative group">
+                            <img src="https://i.ibb.co/v72KMFM/Gemini-Generated-Image-n84na1n84na1n84n-1.jpg" class="w-full h-full object-cover transition-transform group-hover:scale-105">
+                            <div class="absolute inset-0 bg-black/40"></div>
+                            <div class="absolute bottom-8 left-8 text-white"><h4 class="text-2xl font-black uppercase text-radiant">Parking Shades</h4><p class="text-white font-bold text-xs uppercase tracking-widest">Nairobi Logistics, 2026</p></div>
+                        </div>
+                        <div class="w-[600px] h-[450px] rounded-ios overflow-hidden relative group">
+                            <img src="https://i.ibb.co/4R5Jjm89/Gemini-Generated-Image-o11yato11yato11y.png" class="w-full h-full object-cover transition-transform group-hover:scale-105">
+                            <div class="absolute inset-0 bg-black/40"></div>
+                            <div class="absolute bottom-8 left-8 text-white"><h4 class="text-2xl font-black uppercase text-radiant">Executive Pergola</h4><p class="text-white font-bold text-xs uppercase tracking-widest">Nairobi, 2026</p></div>
+                        </div>
+                    </div>
+                    <div class="flex gap-8">
+                        <div class="w-[600px] h-[450px] rounded-ios overflow-hidden relative group">
+                            <img src="https://i.ibb.co/ycn8dML0/Gemini-Generated-Image-vydmshvydmshvydm.jpg" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/40"></div>
+                            <div class="absolute bottom-8 left-8 text-white"><h4 class="text-2xl font-black uppercase text-radiant">Parking Shades</h4><p class="text-white font-bold text-xs uppercase tracking-widest">Mombasa Logistics</p></div>
+                        </div>
+                        <div class="w-[600px] h-[450px] rounded-ios overflow-hidden relative group">
+                            <img src="https://i.ibb.co/G3N2mnN0/Gemini-Generated-Image-1ohg381ohg381ohg.png" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/40"></div>
+                            <div class="absolute bottom-8 left-8 text-white"><h4 class="text-2xl font-black uppercase text-radiant">Industrial Steel</h4><p class="text-white font-bold text-xs uppercase tracking-widest">Master Fabrication</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workshop Specialties -->
+        <section id="services" class="section-spacing bg-gray-50 border-t border-gray-100">
+            <div class="container mx-auto px-6 mb-20">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-10">
+                    <div class="max-w-2xl">
+                        <h2 class="text-radiant text-xs font-black uppercase tracking-[0.5em] mb-6">Master Craftsmanship</h2>
+                        <h3 class="text-4xl md:text-6xl font-black text-jungle tracking-tighter leading-none">Workshop <span class="text-radiant">Specialties</span></h3>
+                    </div>
+                    <p class="max-w-md text-gray-500 font-bold leading-relaxed">
+                        We blend high-tension fabric engineering with industrial steel fabrication to create outdoor spaces that last a lifetime.
+                    </p>
+                </div>
+            </div>
+
+            <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Specialty 1: Car Park Shades -->
+                <div class="group bg-white rounded-ios shadow-lg overflow-hidden border border-gray-100 hover:shadow-2xl transition-all">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://i.ibb.co/ycn8dML0/Gemini-Generated-Image-vydmshvydmshvydm.jpg" alt="Car Park Shade" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-jungle/20"></div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-xl font-black text-radiant mb-4 uppercase leading-tight">Car Park Shades</h4>
+                        <p class="text-xs text-gray-600 mb-6 font-semibold line-clamp-2">Standard and custom parking structures using durable poly-shade and waterproof materials.</p>
+                        <button onclick="openConfiguratorWithCategory('Car Park Shades')" class="bg-jungle text-white px-5 py-2.5 rounded-lg font-black text-[9px] uppercase tracking-widest flex items-center gap-2 hover:bg-radiant transition-colors">Configure <i data-lucide="arrow-right" class="w-3 h-3"></i></button>
+                    </div>
+                </div>
+                <!-- Specialty 2: Luxury Pergolas -->
+                <div class="group bg-white rounded-ios shadow-lg overflow-hidden border border-gray-100 hover:shadow-2xl transition-all">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://i.ibb.co/4R5Jjm89/Gemini-Generated-Image-o11yato11yato11y.png" alt="Luxury Pergolas" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-jungle/20"></div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-xl font-black text-radiant mb-4 uppercase leading-tight">Luxury Pergolas</h4>
+                        <p class="text-xs text-gray-600 mb-6 font-semibold line-clamp-2">Architectural timber and steel framed living spaces designed for elegance and ultimate comfort.</p>
+                        <button onclick="openConfiguratorWithCategory('Luxury Pergolas')" class="bg-radiant text-white px-5 py-2.5 rounded-lg font-black text-[9px] uppercase tracking-widest flex items-center gap-2 hover:bg-radiantLight transition-colors">Configure <i data-lucide="arrow-right" class="w-3 h-3"></i></button>
+                    </div>
+                </div>
+                <!-- Specialty 3: Gazebos -->
+                <div class="group bg-white rounded-ios shadow-lg overflow-hidden border border-gray-100 hover:shadow-2xl transition-all">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://i.ibb.co/Jjr2XYk1/Gemini-Generated-Image-bckvpxbckvpxbckv.jpg" alt="Gazebo" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-jungle/20"></div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-xl font-black text-radiant mb-4 uppercase leading-tight">Gazeebos</h4>
+                        <p class="text-xs text-gray-600 mb-6 font-semibold line-clamp-2">Free-standing architectural units designed for garden aesthetics and heavy-duty shelter.</p>
+                        <button onclick="openConfiguratorWithCategory('Gazeebos')" class="bg-jungle text-white px-5 py-2.5 rounded-lg font-black text-[9px] uppercase tracking-widest flex items-center gap-2 hover:bg-radiant transition-colors">Configure <i data-lucide="arrow-right" class="w-3 h-3"></i></button>
+                    </div>
+                </div>
+                <!-- Specialty 4: Industrial Steel -->
+                <div class="group bg-white rounded-ios shadow-lg overflow-hidden border border-gray-100 hover:shadow-2xl transition-all">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://i.ibb.co/G3N2mnN0/Gemini-Generated-Image-1ohg381ohg381ohg.png" alt="Industrial Steel" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-jungle/20"></div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-xl font-black text-radiant mb-4 uppercase leading-tight">Industrial Steel</h4>
+                        <p class="text-xs text-gray-600 mb-6 font-semibold line-clamp-2">Heavy-duty structural framework, warehouse roofing, and stadium shade engineering.</p>
+                        <button onclick="openConfiguratorWithCategory('Industrial Steel')" class="bg-jungle text-white px-5 py-2.5 rounded-lg font-black text-[9px] uppercase tracking-widest flex items-center gap-2 hover:bg-radiant transition-colors">Configure <i data-lucide="arrow-right" class="w-3 h-3"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUR IMPACT -->
+        <section id="stats" class="section-spacing bg-white">
+            <div class="container mx-auto px-6">
+                <div class="mb-16 text-center lg:text-left">
+                    <h2 class="text-radiant text-sm font-black uppercase tracking-[0.6em] mb-4">Our Impact</h2>
+                    <div class="h-1 w-20 bg-radiant mb-6 mx-auto lg:mx-0"></div>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="p-10 border-l-4 border-jungle bg-gray-50 hover:bg-gray-100 transition-colors">
+                        <p class="text-4xl font-black text-radiant mb-2 tracking-tighter">500+</p>
+                        <p class="text-[10px] font-black uppercase text-jungle tracking-widest">Total Projects</p>
+                    </div>
+                    <div class="p-10 border-l-4 border-radiant bg-gray-50 hover:bg-gray-100 transition-colors">
+                        <p class="text-4xl font-black text-radiant mb-2 tracking-tighter">150T</p>
+                        <p class="text-[10px] font-black uppercase text-jungle tracking-widest">Steel Fabricated</p>
+                    </div>
+                    <div class="p-10 border-l-4 border-jungle bg-gray-50 hover:bg-gray-100 transition-colors">
+                        <p class="text-4xl font-black text-radiant mb-2 tracking-tighter">420</p>
+                        <p class="text-[10px] font-black uppercase text-jungle tracking-widest">Active Clients</p>
+                    </div>
+                    <div class="p-10 border-l-4 border-radiant bg-gray-50 hover:bg-gray-100 transition-colors">
+                        <p class="text-4xl font-black text-radiant mb-2 tracking-tighter">15Y</p>
+                        <p class="text-[10px] font-black uppercase text-jungle tracking-widest">Structural Warranty</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="section-spacing bg-white text-center px-6">
+            <h3 class="text-4xl md:text-7xl font-black text-jungle tracking-tighter mb-10 leading-none">Ready to Build <br/> <span class="text-radiant">Something Great?</span></h3>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-6">
+                <a href="https://wa.me/254703345947" target="_blank" class="bg-[#25D366] px-14 py-6 rounded-xl text-white font-black flex items-center gap-4 transition-transform hover:scale-105 active:scale-95 text-lg shadow-xl shadow-green-100">
+                    <i data-lucide="message-circle" class="w-7 h-7"></i>
+                    WhatsApp Inquiry
+                </a>
+                <button onclick="showView('configurator')" class="bg-jungle text-white px-14 py-6 rounded-xl font-black uppercase tracking-widest text-sm hover:bg-radiant transition-all shadow-xl">Get a Quote Now</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Configurator View -->
+    <div id="configurator-view" class="hidden min-h-screen bg-gray-100 pt-40 pb-32 px-6">
+        <div class="max-w-4xl mx-auto bg-white rounded-ios shadow-2xl overflow-hidden animate-in zoom-in">
+            <div class="bg-jungle p-12 text-white">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-4xl font-black tracking-tight text-radiant">Request Pricing</h2>
+                    <button onclick="showView('home')"><i data-lucide="x" class="w-10 h-10 opacity-60"></i></button>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div id="prog-1" class="h-2 flex-1 bg-radiant rounded-full"></div>
+                    <div id="prog-2" class="h-2 flex-1 bg-white/20 rounded-full"></div>
+                    <div id="prog-3" class="h-2 flex-1 bg-white/20 rounded-full"></div>
+                </div>
+            </div>
+
+            <div class="p-16">
+                <div id="step-1" class="space-y-8">
+                    <p class="text-xs font-black text-radiant uppercase tracking-widest">Select Category</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <button onclick="setCategory('Car Park Shades')" class="cat-btn p-8 border-4 border-gray-50 rounded-2xl text-left hover:border-radiant transition-all font-black text-2xl text-jungle uppercase">Car Park Shades</button>
+                        <button onclick="setCategory('Luxury Pergolas')" class="cat-btn p-8 border-4 border-gray-50 rounded-2xl text-left hover:border-radiant transition-all font-black text-2xl text-jungle uppercase">Luxury Pergolas</button>
+                        <button onclick="setCategory('Gazeebos')" class="cat-btn p-8 border-4 border-gray-50 rounded-2xl text-left hover:border-radiant transition-all font-black text-2xl text-jungle uppercase">Gazeebos</button>
+                        <button onclick="setCategory('Industrial Steel')" class="cat-btn p-8 border-4 border-gray-100 rounded-2xl text-left hover:border-radiant transition-all font-black text-2xl text-jungle uppercase">Industrial Steel</button>
+                    </div>
+                    <button id="next-to-2" onclick="goToStep(2)" disabled class="w-full mt-10 bg-gray-200 py-6 rounded-2xl text-white font-black uppercase tracking-widest text-sm cursor-not-allowed">Next Step</button>
+                </div>
+
+                <div id="step-2" class="hidden space-y-12 animate-in slide-in-from-right">
+                    <p class="text-xs font-black text-radiant uppercase tracking-widest">Project Details</p>
+                    <div class="space-y-6">
+                        <select id="mat-pref" class="w-full p-5 bg-gray-50 border-none rounded-2xl outline-none font-black text-jungle">
+                            <option>Galvanized Steel + Poly-Shade</option>
+                            <option>Powder Coated Steel</option>
+                            <option>Premium Stainless Steel</option>
+                            <option>Steel/Timber Composite</option>
+                        </select>
+                        <input id="proj-size" type="text" placeholder="Approximate Size (sqm or car slots)" class="w-full p-5 bg-gray-50 border-none rounded-2xl outline-none font-black text-jungle">
+                    </div>
+                    <div class="flex gap-6">
+                        <button onclick="goToStep(1)" class="flex-1 py-4 font-black text-gray-400 uppercase tracking-widest text-xs">Back</button>
+                        <button onclick="goToStep(3)" class="flex-[2] bg-radiant py-4 rounded-2xl text-white font-black uppercase tracking-widest text-xs">Continue</button>
+                    </div>
+                </div>
+
+                <div id="step-3" class="hidden space-y-12 animate-in slide-in-from-right">
+                    <p class="text-xs font-black text-radiant uppercase tracking-widest">Final Step</p>
+                    <div class="space-y-4">
+                        <input id="user-name" type="text" placeholder="Full Name / Company" class="w-full p-6 bg-gray-50 border-none rounded-2xl outline-none font-black text-jungle">
+                        <input id="user-phone" type="tel" placeholder="Phone Number" class="w-full p-6 bg-gray-50 border-none rounded-2xl outline-none font-black text-jungle">
+                    </div>
+                    <button onclick="finishConfig()" class="w-full bg-jungle py-7 rounded-2xl text-white font-black uppercase tracking-widest text-sm shadow-2xl hover:bg-radiant transition-colors">Submit Quote Request</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-jungleDark text-gray-400 py-32 footer-orange-gradient">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-24 items-start mb-24">
+                <div class="space-y-10">
+                    <div class="flex items-center gap-5">
+                        <div class="logo-container bg-white rounded-full p-1 overflow-hidden h-20 w-20 flex items-center justify-center border-2 border-radiant">
+                            <img src="https://i.ibb.co/N6RzBnbg/Gemini-Generated-Image-icjm7gicjm7gicjm-1.png" alt="Radiant Logo" class="w-full h-full logo-hang">
+                        </div>
+                        <div class="text-white">
+                            <span class="block text-2xl font-black tracking-tighter uppercase leading-none">Radiant</span>
+                            <span class="text-xs text-radiant font-black uppercase tracking-[0.4em] leading-none mt-1">Fabricators</span>
+                        </div>
+                    </div>
+                    <p class="text-lg font-bold leading-relaxed max-w-sm text-gray-300">
+                        Kenya's premier fabrication workshop in Nairobi specializing in bespoke architectural shades and industrial engineering.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-radiant font-black uppercase text-[12px] tracking-[0.6em] mb-12">Contact Support</h4>
+                    <div class="space-y-8">
+                        <a href="tel:0703345947" class="flex items-center gap-6 text-white font-black text-2xl group transition-colors hover:text-radiant tracking-tighter">
+                            <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center group-hover:bg-radiant/20 transition-all border border-white/10">
+                                <i data-lucide="phone" class="text-radiant w-6 h-6"></i>
+                            </div>
+                            0703 345 947
+                        </a>
+                        <div class="flex items-center gap-6 text-white font-black text-2xl group transition-colors tracking-tighter">
+                            <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center border border-white/10">
+                                <i data-lucide="mail" class="text-radiant w-6 h-6"></i>
+                            </div>
+                            <span class="text-sm md:text-xl">Radiantoutdoorfabricators@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-radiant font-black uppercase text-[12px] tracking-[0.6em] mb-12">HQ Location</h4>
+                    <p class="text-white font-black text-2xl mb-4 tracking-tighter">Kamuthi, Kahawa West</p>
+                    <p class="leading-relaxed font-bold text-radiant">Strength you can see, <br/> Shade you can trust.</p>
+                </div>
+            </div>
+            <div class="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8 text-[11px] uppercase font-black tracking-[0.4em]">
+                <p>© 2026 Radiant Outdoor Fabricators. <span class="text-radiant">Precision Standards.</span></p>
+                <div class="flex gap-10">
+                    <a href="https://wa.me/254703345947" class="text-radiant hover:text-white transition-colors font-bold">WhatsApp Direct</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Work</a>
+                    <a href="#" class="text-radiant">Engineering Excellence</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Global WhatsApp Button -->
+    <a href="https://wa.me/254703345947" target="_blank" class="fixed bottom-10 right-10 z-[100] group flex items-center gap-4">
+        <div class="bg-jungleDark text-radiant px-6 py-3 rounded-full shadow-2xl font-black text-[11px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-all translate-x-4 group-hover:translate-x-0 whitespace-nowrap border border-radiant">
+            Live Project Support
+        </div>
+        <div class="bg-radiant text-white p-5 rounded-full shadow-2xl transition-transform hover:scale-110 active:scale-90">
+            <i data-lucide="message-circle" class="w-8 h-8"></i>
+        </div>
+    </a>
+
+    <script>
+        lucide.createIcons();
+
+        let currentCat = '';
+        
+        function showView(view) {
+            const home = document.getElementById('home-view');
+            const config = document.getElementById('configurator-view');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if(view === 'home') {
+                home.classList.remove('hidden');
+                config.classList.add('hidden');
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            } else {
+                home.classList.add('hidden');
+                config.classList.remove('hidden');
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            }
+            mobileMenu.classList.add('hidden');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function setCategory(cat) {
+            currentCat = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.remove('border-radiant', 'bg-orange-50');
+                if(btn.innerText.includes(cat)) btn.classList.add('border-radiant', 'bg-orange-50');
+            });
+            const nextBtn = document.getElementById('next-to-2');
+            nextBtn.disabled = false;
+            nextBtn.classList.replace('bg-gray-200', 'bg-radiant');
+            nextBtn.classList.remove('cursor-not-allowed');
+        }
+
+        function openConfiguratorWithCategory(cat) {
+            showView('configurator');
+            setCategory(cat);
+        }
+
+        function goToStep(step) {
+            [1, 2, 3].forEach(s => document.getElementById(`step-${s}`).classList.add('hidden'));
+            document.getElementById(`step-${step}`).classList.remove('hidden');
+            
+            [1, 2, 3].forEach(s => {
+                const el = document.getElementById(`prog-${s}`);
+                el.classList.remove('bg-radiant', 'bg-white/20');
+                el.classList.add(s <= step ? 'bg-radiant' : 'bg-white/20');
+            });
+        }
+
+        function finishConfig() {
+            const name = document.getElementById('user-name').value;
+            const phone = document.getElementById('user-phone').value;
+            const size = document.getElementById('proj-size').value;
+            const mat = document.getElementById('mat-pref').value;
+
+            if(!name || !phone) {
+                alert("Please provide your contact details.");
+                return;
+            }
+
+            const msg = `Radiant Quote Request 2026:\nName: ${name}\nPhone: ${phone}\nService: ${currentCat}\nSize: ${size}\nMaterial: ${mat}`;
+            window.open(`https://wa.me/254703345947?text=${encodeURIComponent(msg)}`, '_blank');
+            showView('home');
+        }
+
+        window.onload = () => {
+            setTimeout(() => {
+                const hero = document.getElementById('hero-card');
+                if(hero) hero.classList.remove('opacity-0', 'translate-y-10');
+            }, 300);
+        };
+    </script>
+</body>
+</html>
